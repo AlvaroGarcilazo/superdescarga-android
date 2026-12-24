@@ -506,9 +506,10 @@ class _SuperdescargaHomeState extends State<SuperdescargaHome> {
       final html = resp.body;
 
       // Buscar enlaces de descarga convenientes
-      final reg = RegExp(r'href=["\'](https?://[^"\']+)["\']',
-          caseSensitive: false);
+     
+      final reg = RegExp('href=["\'](https?://[^"\']+)["\']', caseSensitive: false);
       final exts = [
+     
         '.apk',
         '.xapk',
         '.mp4',
