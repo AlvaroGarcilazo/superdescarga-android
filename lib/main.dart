@@ -641,71 +641,31 @@ class _HomePageState extends State<HomePage> {
           ),
           const SizedBox(height: 8),
           ..._dlEnlacesDetectados.map((link) {
+
             return Card(
-              color: navyCard,
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                title: Text(
-                  link,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                color: navyCard,
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  title: Text(
+                    item['url'] ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                  ),
+                  subtitle: Text(
+                    item['date'] ?? '',
+                    style: const TextStyle(color: Colors.white60, fontSize: 11),
+                  ),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.open_in_new, color: accentYellow),
+                    onPressed: () => _abrirEnNavegador(item['url'] ?? ''),
+                  ),
                 ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.playlist_add, color: accentYellow),
-                      tooltip: 'Guardar en espera (10)',
-                      onPressed: () => _agregarALista10(link),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.download, color: Colors.greenAccent),
-                      tooltip: 'Abrir / Descargar',
-                      onPressed: () => _abrirEnNavegador(link),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }),
-        ],
+              );
+            },
+          ),
+        ),
       ],
     );
   }
-
-  Widget _buildHistorialTab() {
-    if (_historial.isEmpty) {
-      return const Center(
-        child: Text(
-          'El historial está vacío.',
-          style: TextStyle(color: Colors.white54),
-        ),
-      );
-    }
-
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(10),
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: () {
-                setState(() => _historial.clear());
-                _guardarDatos();
-              },
-              icon: const Icon(Icons.delete_sweep, color: Colors.redAccent),
-              label: const Text('Limpiar historial', style: TextStyle(color: Colors.redAccent)),
-            ),
-          ),
-        ),
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            itemCount: _historial.length,
-            itemBuilder: (context, i) {
-              final item = _historial[i];
-              return Card(
-                color: navyCard,
-                margin: const EdgeInsets.only(bottom: 8),
+}
